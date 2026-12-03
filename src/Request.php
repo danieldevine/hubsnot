@@ -25,11 +25,14 @@ class Request
     }
 
     /**
-     * @param string $http_method
-     * @param string $path
-     * @param array|null $params
-     * @param array|null $data
+     * @param string      $http_method
+     * @param string      $endpoint
+     * @param string      $section
+     * @param array|null  $params
+     * @param array|null  $data
      * @param string|null $api_version
+     *
+     * @return mixed|object|void
      * @throws GuzzleException
      */
     public function authorisedRequest(
@@ -61,47 +64,42 @@ class Request
     /**
      * OAuth 2 bearer token request
      *
-     * @param array $args
+     * @param array  $args
      * @param string $token
+     *
      * @return object
      * @throws GuzzleException
      */
-    public function bearerTokenRequest($args, $token): object
+    public function bearerTokenRequest(array $args, string $token): object
     {
         $client = new Client([
             'base_uri' => $this->base_uri
         ]);
 
-        // dd($client);
+        $headers = [
+            'Authorization' => 'Bearer ' . $token,
+            'Accept'        => 'application/json',
+        ];
 
-        try {
-            $headers = [
-                'Authorization' => 'Bearer ' . $token,
-                'Accept'        => 'application/json',
-            ];
+        $path =  '/' . $args['section'] . '/' . $args['api_version'] . '/' . $args['endpoint'];
 
-            $path =  '/' . $args['section'] . '/' . $args['api_version'] . '/' . $args['endpoint'];
-
-            //thanks to Guzzle's lack of flexibility with url encoding we have to manually set up the query to preserve colons.
-            if (isset($args['params'])) {
-                $args['params'] = http_build_query($args['params']);
-                $path = $path . '?' . str_replace('%3A', ':', $args['params']);
-            }
-
-            if (!isset($args['data'])) {
-                $args['data'] === null;
-            }
-
-            $request  = $client->request($args['http_method'], $path, [
-                'headers' => $headers,
-                'json'    => $args['data'],
-            ]);
-
-            $body = $request->getBody()->getContents();
-
-            return json_decode($body);
-        } catch (ClientException | ServerException $e) {
-            throw $e;
+        //thanks to Guzzle's lack of flexibility with url encoding we have to manually set up the query to preserve colons.
+        if (isset($args['params'])) {
+            $args['params'] = http_build_query($args['params']);
+            $path = $path . '?' . str_replace('%3A', ':', $args['params']);
         }
+
+        if (!isset($args['data'])) {
+            $args['data'] = null;
+        }
+
+        $request  = $client->request($args['http_method'], $path, [
+            'headers' => $headers,
+            'json'    => $args['data'],
+        ]);
+
+        $body = $request->getBody()->getContents();
+
+        return json_decode($body);
     }
 }

@@ -3,6 +3,7 @@
 namespace Coderjerk\Hubsnot\Marketing;
 
 use Coderjerk\Hubsnot\ApiBase;
+use GuzzleHttp\Exception\GuzzleException;
 
 class Forms extends ApiBase
 {
@@ -20,11 +21,14 @@ class Forms extends ApiBase
     }
 
     /**
-     * Retrieves 20 forms from hubspot
+     * Retrieves 20 forms from HubSpot
+     *
+     * @param array|null $params
      *
      * @return object
+     * @throws GuzzleException
      */
-    public function getForms(?array $params = null)
+    public function getForms(?array $params = null): object
     {
         return $this->get(
             $this->credentials,

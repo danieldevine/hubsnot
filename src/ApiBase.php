@@ -9,13 +9,14 @@ class ApiBase
 {
 
     /**
-     * @param array $credentials
+     * @param array  $credentials
      * @param string $http_method
-     * @param mixed $options
-     * @return object
+     * @param mixed  $options
+     *
+     * @return object|null
      * @throws GuzzleException
      */
-    private function go(array $credentials, string $http_method, $options): object | null
+    private function go(array $credentials, string $http_method, mixed $options): object | null
     {
         $request = new Request($credentials);
         return $request->authorisedRequest($http_method, ...$options);
@@ -23,8 +24,9 @@ class ApiBase
 
     /**
      * @param array $credentials
-     * @param  ...$options
-     * @return object
+     * @param       ...$options
+     *
+     * @return object|null
      * @throws GuzzleException
      */
     protected function get(array $credentials, ...$options): object | null
@@ -35,7 +37,8 @@ class ApiBase
     /**
      * @param $credentials
      * @param ...$options
-     * @return object
+     *
+     * @return object|null
      * @throws GuzzleException
      */
     protected function post($credentials, ...$options): object | null
@@ -46,7 +49,8 @@ class ApiBase
     /**
      * @param $credentials
      * @param ...$options
-     * @return object
+     *
+     * @return object|null
      * @throws GuzzleException
      */
     protected function put($credentials, ...$options): object | null
@@ -57,7 +61,8 @@ class ApiBase
     /**
      * @param $credentials
      * @param ...$options
-     * @return object
+     *
+     * @return object|null
      * @throws GuzzleException
      */
     protected function delete($credentials, ...$options): object | null

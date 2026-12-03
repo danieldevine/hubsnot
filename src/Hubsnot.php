@@ -6,6 +6,7 @@ use Coderjerk\Hubsnot\Marketing\Forms;
 
 class Hubsnot
 {
+
     /**
      * Private App credentials
      *
